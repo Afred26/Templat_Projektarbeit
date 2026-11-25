@@ -218,10 +218,8 @@
     ),
 
     // company
-    if (not at-university) {
-      text(weight: "semibold", TITLEPAGE_COMPANY.at(language))
-    },
-    if (not at-university) {
+    ..if (not at-university) {(
+      text(weight: "semibold", TITLEPAGE_COMPANY.at(language)),
       stack(
         dir: ttb,
         for author in authors {
@@ -270,28 +268,24 @@
           company-address
           linebreak()
         }
-      )
-    },
+      ),
+    )},
 
     // company supervisor
-    if ("company" in supervisor) {
-      text(weight: "semibold", TITLEPAGE_COMPANY_SUPERVISOR.at(language))
-    },
-    if ("company" in supervisor and type(supervisor.company) == str) {
-      text(supervisor.company)
-    },
+    ..if (not at-university and "company" in supervisor) {(
+      text(weight: "semibold", TITLEPAGE_COMPANY_SUPERVISOR.at(language)),
+      [#supervisor.company],
+    )},
 
     // university supervisor
-    if ("university" in supervisor) {
+    ..if ("university" in supervisor) {(
       text(
         weight: "semibold",
         TITLEPAGE_SUPERVISOR.at(language) +
         university-short +
         [:]
-      )
-    },
-    if ("university" in supervisor and type(supervisor.university) == str) {
-      text(supervisor.university)
-    }
+      ),
+      [#supervisor.university],
+    )},
   )
 }

@@ -368,7 +368,7 @@
       language,
       many-authors,
       at-university,
-      city,
+      if (city != none) { city } else { university-location },
       date-format,
     )
   }

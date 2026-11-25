@@ -70,7 +70,7 @@ This template exports the `supercharged-dhbw` function with the following named 
 - student-id (str*): Student ID of the author
 - course (str*): Course of the author
 - course-of-studies (str*): Course of studies of the author
-- company (dictionary): Company of the author (only needed when `at-university` is `false`) with the following named arguments:
+- company (dictionary): Company of the author (only needed when `at-university` is `false`, ignored otherwise) with the following named arguments:
   - name (str*): Name of the company
   - post-code (str): Post code of the company
   - city (str*): City of the company
@@ -90,7 +90,7 @@ This template exports the `supercharged-dhbw` function with the following named 
 
 `bib-style (str)`: Style of the bibliography, default is `ieee`
 
-`city (str)`: City of the author (only needed when `at-university` is `true`)
+`city (str)`: City shown in the declaration of authorship when `at-university` is `true`, default is the value of `university-location`
 
 `confidentiality-marker: (dictionary)`: Configure the confidentially marker (red or green circle) on the title page (using this option reduces the maximum number of authors by 2 to 4 authors when in the company or 6 authors when at university)
 
