@@ -106,7 +106,7 @@ This template exports the `supercharged-dhbw` function with the following named 
 
 `date-format (str)`: Format of the displayed dates, default is `"[day].[month].[year]"` (for more information on possible formats check the [Typst documentation](https://typst.app/docs/reference/foundations/datetime/#format))
 
-`declaration-of-authorship-content (content)`: Provide a custom declaration of authorship
+`declaration-of-authorship-content (content)`: Provide a custom declaration of authorship. By default the standard text is used; if `ki-anmerkung-content` is set, it also includes the statement on the use of AI tools
 
 `glossary (dictionary)`: Pass a dictionary containing the glossary terms and their definitions (See the example in the `glossary.typ` file)
 
