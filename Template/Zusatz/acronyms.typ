@@ -1,4 +1,4 @@
-#import "@local/templat-projektarbeit:0.1.22": *
+#import "@local/templat-projektarbeit:0.1.23": *
 
 #let acronyms = (
   
