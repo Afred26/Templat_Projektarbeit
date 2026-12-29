@@ -58,6 +58,17 @@
   "en": "independently and using only the sources and aids indicated. We further declare that this thesis has not been submitted to any other examination with identical or comparable content and that it has not been previously published.",
 )
 
+// Zusatz zur KI-Nutzung nach DHBW-Leitlinien Technik (10.11.2025), Kap. 4.4
+#let DECLARATION_OF_AUTHORSHIP_AI_SINGLE = (
+  "de": "Ich habe bei der Erstellung der Arbeit KI-Werkzeuge eingesetzt. Dies habe ich an den entsprechenden Stellen der Arbeit kenntlich gemacht.",
+  "en": "I used AI tools in the preparation of this thesis. I have indicated this at the relevant points in the thesis.",
+)
+
+#let DECLARATION_OF_AUTHORSHIP_AI_PLURAL = (
+  "de": "Wir haben bei der Erstellung der Arbeit KI-Werkzeuge eingesetzt. Dies haben wir an den entsprechenden Stellen der Arbeit kenntlich gemacht.",
+  "en": "We used AI tools in the preparation of this thesis. We have indicated this at the relevant points in the thesis.",
+)
+
 #let CONFIDENTIALITY_STATEMENT_TITLE = (
   "de": "Sperrvermerk",
   "en": "Confidentiality Statement",

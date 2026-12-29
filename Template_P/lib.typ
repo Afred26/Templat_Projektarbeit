@@ -370,6 +370,7 @@
       at-university,
       if (city != none) { city } else { university-location },
       date-format,
+      ai-used: ki-anmerkung-content != none,
     )
   }
 

@@ -10,6 +10,7 @@
   at-university,
   city,
   date-format,
+  ai-used: false, // true: Zusatz zur KI-Nutzung anhängen
 ) = {
   v(2em)
   text(size: 20pt, weight: "bold", DECLARATION_OF_AUTHORSHIP_TITLE.at(language))
@@ -24,12 +25,18 @@
       align(center, text(weight: "bold", title))
       v(1em)
       par(justify: true, DECLARATION_OF_AUTHORSHIP_SECTION_B_SINGLE.at(language))
+      if (ai-used) {
+        par(justify: true, DECLARATION_OF_AUTHORSHIP_AI_SINGLE.at(language))
+      }
     } else {
       par(justify: true, DECLARATION_OF_AUTHORSHIP_SECTION_A_PLURAL.at(language))
       v(1em)
       align(center, text(weight: "bold", title))
       v(1em)
       par(justify: true, DECLARATION_OF_AUTHORSHIP_SECTION_B_PLURAL.at(language))
+      if (ai-used) {
+        par(justify: true, DECLARATION_OF_AUTHORSHIP_AI_PLURAL.at(language))
+      }
     }
   }
 
