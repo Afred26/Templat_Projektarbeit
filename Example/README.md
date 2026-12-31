@@ -84,6 +84,13 @@ This template exports the `supercharged-dhbw` function with the following named 
 
 `appendix (content)`: Content of the appendix, it is recommended that you pass a variable containing the content or a function that returns the content. Top-level headings (`=`) inside the appendix are labeled with capital letters (A, B, C, ...) instead of numbers, and lower-level headings are numbered relative to their letter (e.g. `A.1`)
 
+The first page of the appendix lists all appendices: every top-level heading inside `appendix` is added automatically with its page number.
+
+`appendix-files (array)`: Files that are handed in separately and therefore have to be listed manually. They are added to the list of appendices after the written ones and continue the lettering. Each entry is either a title or a dictionary, default is `()`
+
+- title (str* | content*): Title of the attached file
+- file (str | content): File name, shown in parentheses after the title
+
 `at-university (bool*)`: Whether the document is written at university or not, default is `false`
 
 `bibliography (content)`: The bibliography function containing a path to the bibliography file (e.g. `bibliography("path/to/bibliography.bib")`)

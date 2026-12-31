@@ -1,4 +1,4 @@
-#import "@local/templat-projektarbeit:0.1.23": *
+#import "@local/templat-projektarbeit:0.1.24": *
 #import "Zusatz/acronyms.typ": acronyms
 
 #show: supercharged-dhbw.with(
@@ -16,6 +16,14 @@
   ki-anmerkung-content: include "Anmerkung KI.typ",
   // Vorwort einfügen (optional):
   foreword: include "Texte/Vorwort.typ",
+  // Anhang (optional): jede Überschrift der Ebene 1 (=) wird zu Anhang A, B, ... und
+  // erscheint automatisch im Anhangsverzeichnis:
+  // appendix: include "Texte/Anhang.typ",
+  // Beigefügte Dateien, die zusätzlich im Anhangsverzeichnis stehen sollen:
+  // appendix-files: (
+  //   (title: "Messdaten", file: "messdaten.xlsx"),
+  //   (title: "Schaltplan", file: "schaltplan.pdf"),
+  // ),
   supervisor: (company: "Max Musterbetreuer"),
   university: "Duale Hochschule Baden-Württemberg",
   university-location: "Musterstadt",

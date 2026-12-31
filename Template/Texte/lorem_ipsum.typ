@@ -1,4 +1,4 @@
-#import "@local/templat-projektarbeit:0.1.23": *
+#import "@local/templat-projektarbeit:0.1.24": *
 #import "../Zusatz/acronyms.typ": acronyms
 
 = lorem ipsum

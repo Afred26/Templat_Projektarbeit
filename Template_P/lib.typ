@@ -1,7 +1,7 @@
 #import "@preview/codelst:2.0.1": *
 #import "acronym-lib.typ": init-acronyms, print-acronyms, acr, acrpl, acrs, acrspl, acrl, acrlpl, acrf, acrfpl
 #import "glossary-lib.typ": init-glossary, print-glossary, gls
-#import "locale.typ": TABLE_OF_CONTENTS, LIST_OF_FIGURES, LIST_OF_TABLES, CODE_SNIPPETS, APPENDIX, REFERENCES, FOREWORD
+#import "locale.typ": TABLE_OF_CONTENTS, LIST_OF_FIGURES, LIST_OF_TABLES, CODE_SNIPPETS, APPENDIX, ATTACHED_FILE, REFERENCES, FOREWORD
 #import "titlepage.typ": *
 #import "confidentiality-statement.typ": *
 #import "declaration-of-authorship.typ": *
@@ -61,6 +61,7 @@
   glossary-spacing: 1.5em,
   abstract: none,
   appendix: none,
+  appendix-files: (),
   acronyms: none,
   glossary: none,
   header: none,
@@ -111,6 +112,7 @@
     glossary-spacing,
     abstract,
     appendix,
+    appendix-files,
     acronyms,
     university,
     university-location,
@@ -529,10 +531,45 @@
     ki-anmerkung-content
   }
 
-  if (appendix != none) {
+  if (appendix != none or appendix-files.len() > 0) {
     heading(level: 1, numbering: none)[#APPENDIX.at(language)]
-    set heading(numbering: "A.1", supplement: [#APPENDIX.at(language)])
+    [#metadata(none)<appendix-start>]
     counter(heading).update(0)
+
+    // list of all appendices: the written ones are collected automatically from
+    // the top-level headings, the attached files are taken from `appendix-files`
+    // and continue the lettering
+    {
+      set par(leading: 0.65em, justify: false)
+      set block(spacing: 18pt)
+
+      if (appendix != none) {
+        outline(
+          title: none,
+          target: selector(heading.where(level: 1, outlined: true)).after(<appendix-start>),
+        )
+      }
+
+      context {
+        let written = counter(heading).at(<numbering-appendix-end>).first()
+        for (index, entry) in appendix-files.enumerate() {
+          let (title, file) = if (type(entry) == dictionary) {
+            (entry.title, entry.at("file", default: none))
+          } else {
+            (entry, none)
+          }
+          block(text(weight: "bold", grid(
+            columns: (auto, 1fr, auto),
+            column-gutter: 0.5em,
+            numbering("A", written + index + 1),
+            [#title#if (file != none) [ (#file)] #box(width: 1fr, repeat(gap: 0.15em)[.])],
+            align(bottom, ATTACHED_FILE.at(language)),
+          )))
+        }
+      }
+    }
+
+    set heading(numbering: "A.1", supplement: [#APPENDIX.at(language)])
     appendix
   }
 
