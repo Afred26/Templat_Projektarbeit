@@ -159,6 +159,12 @@ Neither the complete thesis nor extracts from it may be made available to person
   "de": "Anhang",
   "en": "Appendix",
 )
+
+#let ATTACHED_FILE = (
+  "de": "beigefügte Datei",
+  "en": "attached file",
+)
+
 #let AI_USAGE = (
   "de": "Anmerkung zu Nutzung von KI",
   "en": "Note on the Use of AI",

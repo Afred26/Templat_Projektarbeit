@@ -21,6 +21,7 @@
   glossary-spacing,
   abstract,
   appendix,
+  appendix-files,
   acronyms,
   university,
   university-location,
@@ -240,6 +241,16 @@
     ) and ("university" not in supervisor or supervisor.university == none or supervisor.university == "")
   ) {
     panic("Supervisor(s) is/are invalid. Specify a supervisor either for the company and/or the university in the 'supervisor' attribute of the template.")
+  }
+
+  if (type(appendix-files) != array) {
+    panic("Appendix files are invalid. Specify an array in the 'appendix-files' attribute of the template (a single entry needs a trailing comma: '((title: \"...\"),)').")
+  }
+
+  for entry in appendix-files {
+    if (type(entry) not in (str, content) and (type(entry) != dictionary or "title" not in entry)) {
+      panic("Appendix files are invalid. Each entry in 'appendix-files' must be a title or a dictionary with a 'title' and an optional 'file'.")
+    }
   }
 
   let string-array-attributes = (
